@@ -1,0 +1,7 @@
+arm: dense_tern
+head_init_mult: 1.538696432381961
+lr: 0.008232920025322108
+median_val_acc: 88.44666481018066
+reg: none
+val_acc: 89.26666378974915
+weight_decay: 0.043053525909294246

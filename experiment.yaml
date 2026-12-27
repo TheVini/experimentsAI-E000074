@@ -1,0 +1,162 @@
+id: E000074
+title: Calibration of alternative heads (Walsh-Hadamard, ternary dense, ternary Walsh-Hadamard) against the dense head on
+  CIFAR-10
+slug: head-calibration-alternative-heads
+status: concluded
+derived_from: E000013
+techniques:
+- Walsh-Hadamard (ACDC-style) head
+- absmean ternary weights (BitNet b1.58)
+- expected calibration error (equal-mass bins)
+- equivalence test (TOST)
+- independent tuning draws per arm, same-length tuning
+references:
+- title: 'Search of 2026-12-27 (calibration of structured Walsh-Hadamard or low-rank layers): LoRA-based calibration studies
+    and Hadamard adapters report no calibration of Walsh-Hadamard heads (arXiv:2603.19278 and related)'
+  url: https://arxiv.org/abs/2603.19278
+  reason: 'closest hits: restricting the adaptation space (low rank) acted as a regulariser that lowered ECE in LoRA-adapted
+    RoBERTa; no Walsh-Hadamard head calibration found'
+- title: 'Scaling Laws in the Tiny Regime: How Small Models Change Their Mistakes (arXiv:2603.07365), found in the 2026-12-27
+    search'
+  url: https://arxiv.org/abs/2603.07365
+  reason: the smallest models had the lowest ECE in both families, which the authors attribute to a global match of mean confidence
+    and accuracy rather than good per-bin reliability; motivates reporting NLL and temperature next to ECE
+- title: E000013 (this repository)
+  url: https://github.com/TheVini/experimentsAI-E000013
+  reason: 'parent: the heads (dense, ternary dense, ACDC-style Walsh-Hadamard, ternary Walsh-Hadamard) on the shared CNN trunk
+    and the accuracy results'
+fields:
+- image classification
+- low-bit neural networks
+- calibration
+hypothesis:
+  h1: 'On CIFAR-10 with the shared full-precision CNN trunk of E000013 (AdamW, one-cycle, 30 epochs, flip-and-crop augmentation,
+    10 final seeds; each head arm tuned for ACCURACY with 12 independent trials of 3 tuning seeds at the final length), the
+    equal-mass expected calibration error (15 bins, test set, as trained) of each alternative head is equivalent to that of
+    the dense head within +-1.0 percentage point: wht2 (Walsh-Hadamard head with full-precision diagonals), dense_tern (absmean-ternary
+    dense head) and wht2_tern (ternary Walsh-Hadamard head) (three TOSTs, alpha 0.05, Holm over 3; H1 = all three shown).'
+  h0: At least one of the three ECE differences is not shown to lie within +-1.0 point.
+  preregistered_on: '2026-12-27'
+  preregistered_commit: d1650387
+authors:
+- family-names: Gomes de Barros
+  given-names: Vinicius
+  orcid: https://orcid.org/0009-0008-5124-9603
+version: 1.0.0
+license:
+  code: MIT
+  text: CC-BY-4.0
+keywords:
+- calibration
+- Walsh-Hadamard
+- ternary weights
+- ECE
+- CIFAR-10
+pros:
+- 'Pre-registered thresholds and full protocol: four arms each tuned with 12 independent trials of 3 tuning seeds at the final
+  length, 10 final seeds, equivalence tested with TOST and Holm over three contrasts; margin of 1.0 point stated before the
+  run'
+- Shows that replacing a 99 840-weight dense head by a 3 072-entry Walsh-Hadamard head, or by ternary weights, leaves the
+  ECE within 0.2 points of the dense head, with narrow intervals (about +-0.2 points)
+- Reports NLL, Brier, fitted temperature and ECE after temperature scaling next to ECE, which shows that the equal ECE hides
+  a worse probability estimate for the Walsh-Hadamard heads
+cons:
+- Only the head varies on a full-precision trunk and the model is a small CNN on one dataset; no claim about other trunks,
+  larger heads, other datasets or the hyperbolic and max-plus heads
+- Each arm was tuned for accuracy and the selected learning rate and weight decay differ strongly (weight decay 2e-5 to 0.049),
+  so an ECE difference mixes the head with its tuned configuration; calibration was never tuned
+- The margin of 1.0 point is a judgement against ECE values of about 4 points; it is wide enough to hide differences that
+  matter in applications, and ECE can be low without good per-bin reliability
+potential_benefits: Evidence that a very small Walsh-Hadamard or ternary classification head does not make a CIFAR-10 CNN
+  worse calibrated as measured by ECE (equal within 0.2 points), while it does cost 1.3 pp of accuracy and some NLL, which
+  helps to choose heads for low-memory models
+conclusion: 'H1 is supported, against my expectation of about 20%: on CIFAR-10 with a shared full-precision CNN trunk, the
+  equal-mass ECE (15 bins, as trained) of the Walsh-Hadamard head (wht2), the ternary dense head (dense_tern) and the ternary
+  Walsh-Hadamard head (wht2_tern) is equivalent to that of the dense head within +-1.0 point, with 10 seeds per arm and each
+  arm tuned with 12 independent trials of 3 tuning seeds: differences -0.14 [-0.33, +0.06], -0.18 [-0.33, -0.03] and +0.11
+  [-0.09, +0.31] points (TOST Holm p <= 8e-8 for all three; dense ECE 3.82 +- 0.16). Equivalence is confirmed for calibration
+  but not for accuracy: the Walsh-Hadamard heads are 1.25 pp (wht2) and 1.36 pp (wht2_tern) less accurate than the dense head
+  (89.01%), and their NLL and Brier score are worse (+0.03 to +0.04 nats), so the equal ECE comes with a worse probability
+  estimate; every arm is overconfident before temperature scaling (fitted temperature 1.35 to 1.40) and after it the ECE of
+  all four is 0.6 to 0.7 points. Limits: the tuned learning rates and weight decays differ strongly between arms (weight decay
+  from 2e-5 to 0.049), so each arm''s ECE mixes the head with its configuration; calibration was not tuned; one small CNN
+  with a full-precision trunk, one dataset; the hyperbolic and max-plus heads of the queue entry are not included.'
+abstract: Structured and low-bit classification heads reduce parameters and bits, but their effect on confidence calibration
+  is not documented. On CIFAR-10 we compared a dense two-layer head with a ternary dense head, a Walsh-Hadamard head and a
+  ternary Walsh-Hadamard head on a shared full-precision CNN trunk, each arm tuned for accuracy with 12 independent trials
+  of 3 tuning seeds and run on 10 seeds. The equal-mass expected calibration error of every alternative head was equivalent
+  to that of the dense head within +-1 point (differences -0.18 to +0.11 points, intervals about +-0.2, TOST Holm p below
+  1e-7). The Walsh-Hadamard heads were 1.3 pp less accurate and had worse negative log-likelihood, and all four were overconfident
+  before temperature scaling and equally calibrated after it. Scope is one small CNN, one dataset and tuning for accuracy
+  rather than calibration.
+concluded_on: '2026-12-27'
+findings:
+- id: F-207
+  kind: positive
+  statement: On CIFAR-10 with a shared full-precision CNN trunk (10 seeds per arm, each arm tuned with 12 trials of 3 tuning
+    seeds), the equal-mass ECE of the Walsh-Hadamard head (-0.14 points [-0.33, +0.06]), of the ternary dense head (-0.18
+    [-0.33, -0.03]) and of the ternary Walsh-Hadamard head (+0.11 [-0.09, +0.31]) is equivalent to that of the dense head
+    (3.82 points) within +-1.0 point (TOST Holm p <= 8e-8, H1 supported).
+- id: F-208
+  kind: negative
+  statement: The Walsh-Hadamard heads are less accurate than the dense head by 1.25 pp (wht2) and 1.36 pp (wht2_tern) and
+    have a worse NLL (+0.03 and +0.04 nats) and Brier score, although their ECE is equal; all four heads are overconfident
+    before temperature scaling (temperature 1.35 to 1.40) and have an ECE of 0.6 to 0.7 points after it, so the head does
+    not change calibration but the Walsh-Hadamard heads lose probability quality.
+ers:
+  conclusion:
+    date: '2026-12-27'
+    N: 2.0
+    E: 3.0
+    R: 3.0
+    trl: 3
+    A: 1.5
+    C: 2.5
+    justification:
+      N: 'The two 2026-12-27 searches (snippet level) found calibration studies of LoRA and Hadamard adapters and of small
+        models, but none of the calibration of Walsh-Hadamard or ternary classification heads; ECE is a routine metric applied
+        to known heads, so the combination is new for these heads but not a new method: 2.0.'
+      E: Full protocol (10 seeds, 12 trials x 3 tuning seeds per arm); equivalence confirmed (TOST Holm p <= 8e-8, confirmed
+        negative scores 3 in the rubric), intervals about +-0.2 points against a +-1.0 margin; limited to one small CNN with
+        a full-precision trunk and one dataset, so 3.0.
+      R: Pinned uv.lock, committed code, plan pushed before the first run (commit d1650387); one-command script; CIFAR-10
+        downloads from the standard source; 03:10:20 of summed run time; no clean-clone run and no third-party reproduction.
+      T: 'TRL 3: laboratory experiment on a small CNN; no application.'
+      A: 'A hint for choosing low-memory heads: a ternary or Walsh-Hadamard head does not worsen ECE on this CNN, but the
+        Walsh-Hadamard heads lose 1.3 pp of accuracy and some NLL; one small CNN, one dataset, no deployment evidence, so
+        a design hint, not a validated rule.'
+      C: 'Calibration of compressed and adapted networks is an active topic (the searches returned 2025 and 2026 papers),
+        but Walsh-Hadamard and ternary heads are a niche within it: 2.5.'
+    search_queries:
+    - calibration of networks with structured Walsh-Hadamard or low-rank layers expected calibration error parameter-efficient
+      heads
+    - 'does model size or parameter count affect confidence calibration: smaller networks and ternary quantized classifier
+      heads overconfidence ECE'
+  last_commit:
+    date: '2026-12-27'
+    N: 2.0
+    E: 3.0
+    R: 3.0
+    trl: 3
+    A: 1.5
+    C: 2.5
+    justification:
+      N: 'The two 2026-12-27 searches (snippet level) found calibration studies of LoRA and Hadamard adapters and of small
+        models, but none of the calibration of Walsh-Hadamard or ternary classification heads; ECE is a routine metric applied
+        to known heads, so the combination is new for these heads but not a new method: 2.0.'
+      E: Full protocol (10 seeds, 12 trials x 3 tuning seeds per arm); equivalence confirmed (TOST Holm p <= 8e-8, confirmed
+        negative scores 3 in the rubric), intervals about +-0.2 points against a +-1.0 margin; limited to one small CNN with
+        a full-precision trunk and one dataset, so 3.0.
+      R: Pinned uv.lock, committed code, plan pushed before the first run (commit d1650387); one-command script; CIFAR-10
+        downloads from the standard source; 03:10:20 of summed run time; no clean-clone run and no third-party reproduction.
+      T: 'TRL 3: laboratory experiment on a small CNN; no application.'
+      A: 'A hint for choosing low-memory heads: a ternary or Walsh-Hadamard head does not worsen ECE on this CNN, but the
+        Walsh-Hadamard heads lose 1.3 pp of accuracy and some NLL; one small CNN, one dataset, no deployment evidence, so
+        a design hint, not a validated rule.'
+      C: 'Calibration of compressed and adapted networks is an active topic (the searches returned 2025 and 2026 papers),
+        but Walsh-Hadamard and ternary heads are a niche within it: 2.5.'
+    search_queries:
+    - calibration of networks with structured Walsh-Hadamard or low-rank layers expected calibration error parameter-efficient
+      heads
+    - 'does model size or parameter count affect confidence calibration: smaller networks and ternary quantized classifier
+      heads overconfidence ECE'

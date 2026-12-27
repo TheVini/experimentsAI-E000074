@@ -1,0 +1,21 @@
+{
+  "title": "E000074: Calibration of alternative heads (Walsh-Hadamard, ternary dense, ternary Walsh-Hadamard) against the dense head on CIFAR-10",
+  "upload_type": "dataset",
+  "description": "Structured and low-bit classification heads reduce parameters and bits, but their effect on confidence calibration is not documented. On CIFAR-10 we compared a dense two-layer head with a ternary dense head, a Walsh-Hadamard head and a ternary Walsh-Hadamard head on a shared full-precision CNN trunk, each arm tuned for accuracy with 12 independent trials of 3 tuning seeds and run on 10 seeds. The equal-mass expected calibration error of every alternative head was equivalent to that of the dense head within +-1 point (differences -0.18 to +0.11 points, intervals about +-0.2, TOST Holm p below 1e-7). The Walsh-Hadamard heads were 1.3 pp less accurate and had worse negative log-likelihood, and all four were overconfident before temperature scaling and equally calibrated after it. Scope is one small CNN, one dataset and tuning for accuracy rather than calibration. Code in this record is released under the MIT License; text and results under CC BY 4.0.",
+  "creators": [
+    {
+      "name": "Gomes de Barros, Vinicius",
+      "orcid": "0009-0008-5124-9603"
+    }
+  ],
+  "keywords": [
+    "calibration",
+    "Walsh-Hadamard",
+    "ternary weights",
+    "ECE",
+    "CIFAR-10"
+  ],
+  "license": "cc-by-4.0",
+  "version": "1.0.0",
+  "publication_date": "2026-12-27"
+}

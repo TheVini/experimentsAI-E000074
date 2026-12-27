@@ -1,0 +1,7 @@
+arm: wht2_tern
+head_init_mult: 0.1197156868263211
+lr: 0.00919022670028602
+median_val_acc: 86.10999782880147
+reg: none
+val_acc: 87.5933289527893
+weight_decay: 2.4366767815007067e-05

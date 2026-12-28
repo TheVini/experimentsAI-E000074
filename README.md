@@ -14,9 +14,10 @@ This repository is one experiment of the [experimentsAI](https://github.com/TheV
 | Conclusion | H1 is supported, against my expectation of about 20%: on CIFAR-10 with a shared full-precision CNN trunk, the equal-mass ECE (15 bins, as trained) of the Walsh-Hadamard head (wht2), the ternary dense head (dense_tern) and the ternary Walsh-Hadamard head (wht2_tern) is equivalent to that of the dense head within +-1.0 point, with 10 seeds per arm and each arm tuned with 12 independent trials of 3 tuning seeds: differences -0.14 [-0.33, +0.06], -0.18 [-0.33, -0.03] and +0.11 [-0.09, +0.31] points (TOST Holm p <= 8e-8 for all three; dense ECE 3.82 +- 0.16). Equivalence is confirmed for calibration but not for accuracy: the Walsh-Hadamard heads are 1.25 pp (wht2) and 1.36 pp (wht2_tern) less accurate than the dense head (89.01%), and their NLL and Brier score are worse (+0.03 to +0.04 nats), so the equal ECE comes with a worse probability estimate; every arm is overconfident before temperature scaling (fitted temperature 1.35 to 1.40) and after it the ECE of all four is 0.6 to 0.7 points. Limits: the tuned learning rates and weight decays differ strongly between arms (weight decay from 2e-5 to 0.049), so each arm's ECE mixes the head with its configuration; calibration was not tuned; one small CNN with a full-precision trunk, one dataset; the hyperbolic and max-plus heads of the queue entry are not included. |
 | Concluded on | 2026-12-27 |
 | Fields that may benefit | image classification, low-bit neural networks, calibration |
-| Relevance at conclusion | 2.30 |
-| Relevance at last commit | 2.30 |
-| DOI (Zenodo) | pending |
+| Relevance at conclusion | 2.30N 2 · E 3 · R 3 · T 1.25 · A 1.5 · C 2.5 |
+| Relevance at last commit | 2.30N 2 · E 3 · R 3 · T 1.25 · A 1.5 · C 2.5 |
+| DOI (Zenodo) | [10.5281/zenodo.25701658](https://doi.org/10.5281/zenodo.25701658) (all versions); v1.0.0: [10.5281/zenodo.25701659](https://doi.org/10.5281/zenodo.25701659) |
+| Hugging Face dataset | [Vigomba/experimentsAI-E000074](https://huggingface.co/datasets/Vigomba/experimentsAI-E000074) |
 <!-- END:index-row -->
 
 Author: Vinicius Gomes de Barros ([ORCID 0009-0008-5124-9603](https://orcid.org/0009-0008-5124-9603), [LinkedIn](https://www.linkedin.com/in/vinicius-g-9364885a/)).
